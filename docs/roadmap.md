@@ -35,7 +35,7 @@ Acceptance: a Windows launch and IPC boundary are tested; no screen, microphone,
 
 ### Part 3 - Controlled desktop input
 
-Build one typed input path with target checks, user takeover, cancellation, approval, key-release cleanup, and password-field refusal. Test pointer restoration, focus changes, stale targets, and races on Windows.
+The first slice defines a strict, frame-bound request contract only (`apps/desktop/src/action-contract.cjs`). It has no native dispatcher and never marks a request executable. Add a real driver only after Part 1's source/license gate and Windows smoke pass. Then require target identity checks, user takeover, cancellation, approval, key-release cleanup, and password-field refusal. Test pointer restoration, focus changes, stale targets, and races on Windows.
 
 ### Part 4 - Screen capture and privacy
 
