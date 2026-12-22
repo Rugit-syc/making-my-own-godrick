@@ -11,7 +11,26 @@ test("preload exposes only read-only status IPC", async () => {
     },
   });
 
-  assert.deepEqual(Object.keys(bridge), ["getStatus"]);
+  assert.deepEqual(Object.keys(bridge), [
+    "getStatus",
+    "requestScreenApproval",
+    "approveScreenCapture",
+    "listScreens",
+    "captureOneScreen",
+    "stopScreenCapture",
+  ]);
   assert.deepEqual(await bridge.getStatus(), { mode: "LOCAL ONLY" });
-  assert.deepEqual(calls, ["godrick:status"]);
+  await bridge.requestScreenApproval();
+  await bridge.approveScreenCapture(1);
+  await bridge.listScreens();
+  await bridge.captureOneScreen("screen:1:0");
+  await bridge.stopScreenCapture();
+  assert.deepEqual(calls, [
+    "godrick:status",
+    "godrick:screen:request",
+    "godrick:screen:approve",
+    "godrick:screen:list",
+    "godrick:screen:capture",
+    "godrick:screen:stop",
+  ]);
 });

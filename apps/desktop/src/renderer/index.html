@@ -52,6 +52,27 @@
         <div><span class="lamp off"></span><span>DESKTOP INPUT</span><b id="input">CHECKING</b></div>
       </section>
 
+      <section class="capture-panel" aria-labelledby="capture-title">
+        <div class="capture-heading">
+          <p class="eyebrow">PART 04 / LOCAL SCREEN SAMPLE</p>
+          <h2 id="capture-title">One frame. Your approval.</h2>
+          <p>Screen names load without thumbnails. Electron may briefly create thumbnails for all displays to capture the one you choose. Only that frame is shown; nothing is saved, uploaded, or sent to a model.</p>
+        </div>
+        <div class="capture-controls">
+          <button id="screen-request" class="primary-button" type="button">Request one-frame approval</button>
+          <button id="screen-approve" class="primary-button" type="button" hidden>Approve local capture</button>
+          <label id="screen-select-label" for="screen-select" hidden>Display</label>
+          <select id="screen-select" disabled hidden></select>
+          <button id="screen-capture" class="primary-button" type="button" disabled hidden>Capture one frame</button>
+          <button id="screen-stop" class="secondary-button" type="button" disabled>Stop and clear</button>
+        </div>
+        <p id="screen-message" class="capture-message" role="status" aria-live="polite">Screen capture is off.</p>
+        <figure id="screen-preview" class="capture-preview" hidden>
+          <img id="screen-image" alt="One local screen frame. It is not uploaded or saved." />
+          <figcaption>LOCAL SAMPLE / MEMORY ONLY / CLEAR WITH STOP</figcaption>
+        </figure>
+      </section>
+
       <footer>
         <span>PART 02 / TRUST BOUNDARY</span>
         <span>NO CLOUD ROUTES &nbsp;/&nbsp; NO CAPTURE &nbsp;/&nbsp; NO ACTIONS</span>

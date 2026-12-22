@@ -2,7 +2,7 @@ const { isAllowedLocalResource, isAllowedNavigation } = require("./network-polic
 
 function installSessionGuards(localSession, rendererRoot) {
   localSession.webRequest.onBeforeRequest({ urls: ["<all_urls>"] }, (details, callback) => {
-    callback({ cancel: !isAllowedLocalResource(details.url, rendererRoot) });
+    callback({ cancel: !isAllowedLocalResource(details.url, rendererRoot, details.resourceType) });
   });
   localSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   localSession.setPermissionCheckHandler(() => false);

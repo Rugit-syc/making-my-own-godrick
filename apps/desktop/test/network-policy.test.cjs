@@ -14,6 +14,8 @@ test("allows only local renderer files", () => {
   assert.equal(isAllowedLocalResource("https://api.openai.com/v1", rendererRoot), false);
   assert.equal(isAllowedLocalResource("http://127.0.0.1:11434/api", rendererRoot), false);
   assert.equal(isAllowedLocalResource("wss://example.test/socket", rendererRoot), false);
+  assert.equal(isAllowedLocalResource("data:image/png;base64,AA==", rendererRoot, "image"), true);
+  assert.equal(isAllowedLocalResource("data:text/javascript,alert(1)", rendererRoot, "script"), false);
   assert.equal(isAllowedLocalResource("not a URL", rendererRoot), false);
 });
 

@@ -1,9 +1,9 @@
-function statusSnapshot() {
+function statusSnapshot(screen = "OFF") {
   return {
     mode: "LOCAL ONLY",
     network: "BLOCKED",
     provider: "NONE",
-    screen: "OFF",
+    screen,
     microphone: "OFF",
     input: "DISABLED",
   };
