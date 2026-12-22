@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>GODRICK</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="console">
+      <header class="masthead">
+        <a class="mark" aria-label="GODRICK home">G<span>.</span></a>
+        <div class="wordmark">GODRICK <span>OPERATOR SYSTEM</span></div>
+        <div class="session"><i></i> LOCAL SESSION</div>
+      </header>
+
+      <section class="hero" aria-labelledby="title">
+        <p class="eyebrow">WINDOWS DESKTOP / FOUNDATION 02</p>
+        <h1 id="title">Your machine.<br /><em>Your rules.</em></h1>
+        <p class="intro">
+          Godrick is being built local-first. No model provider is connected.
+          Nothing can capture your screen, open your microphone, or control input yet.
+        </p>
+      </section>
+
+      <section class="status-grid" aria-label="Current permissions and network state">
+        <article class="status-card primary">
+          <p class="card-label">RUNTIME MODE</p>
+          <strong id="mode">CHECKING</strong>
+          <span>Remote models and fallback routes are absent.</span>
+        </article>
+        <article class="status-card">
+          <p class="card-label">NETWORK</p>
+          <strong id="network">CHECKING</strong>
+          <span>Renderer egress is blocked by default.</span>
+        </article>
+        <article class="status-card">
+          <p class="card-label">PROVIDER</p>
+          <strong id="provider">CHECKING</strong>
+          <span>No API keys or cloud adapters are loaded.</span>
+        </article>
+      </section>
+
+      <section class="sensors" aria-label="Capability state">
+        <div><span class="lamp off"></span><span>SCREEN</span><b id="screen">CHECKING</b></div>
+        <div><span class="lamp off"></span><span>MICROPHONE</span><b id="microphone">CHECKING</b></div>
+        <div><span class="lamp off"></span><span>DESKTOP INPUT</span><b id="input">CHECKING</b></div>
+      </section>
+
+      <footer>
+        <span>PART 02 / TRUST BOUNDARY</span>
+        <span>NO CLOUD ROUTES &nbsp;/&nbsp; NO CAPTURE &nbsp;/&nbsp; NO ACTIONS</span>
+      </footer>
+    </main>
+  </body>
+</html>

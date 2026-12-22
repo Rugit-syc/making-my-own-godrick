@@ -97,15 +97,15 @@ No architecture is selected yet. Avoid duplicating native input or capture backe
 | Credentials/update/logs | Both sources' mechanisms | Adapt concepts; rewrite | Different platforms and policies. Typed text logs, cloud providers, plain-text preferences, and updater limits require a Godrick-specific threat model. |
 | Bundled servers/models | Both repositories | Reject until audited | Independent license, hash, provenance, size, offline, and update obligations unresolved. |
 
-## Open audit items before Part 2
+## Open audit items before upstream reuse or Part 3
 
 1. Trace complete call sites for capture and audio payloads from source to every provider; enumerate redirects, subprocess environment, browser/network paths, and local file writes.
 2. Read all relevant tests and run safe, offline unit tests after reviewing test setup; do not run real desktop, provider, microphone, model download, packaging, or update tests without explicit consent and an isolated Windows runner.
 3. Confirm the FreeFall Windows owner handshake code path and tests end-to-end; distinguish session token plumbing from proven peer authentication.
 4. Inspect remaining FreeFall and OpenSky Windows packaging/update scripts and dependency/model license files, including bundled Tesseract/Whisper/Llama/Qwen components.
 5. Compare audited findings against the latest Jarvis master spec. The current audit supports the user's Windows-first goals but does not select the shell or prove compatibility.
-6. Write an architecture decision record only after unresolved items affecting shell/native boundaries are closed. Do not copy source into Godrick runtime before this gate.
+6. Review `docs/adr/0001-local-only-desktop-shell.md` as a provisional Part 2 decision. Keep source reuse blocked until unresolved audit items are closed.
 
 ## Audit conclusion
 
-The references contain useful, independently testable patterns, but neither is a complete GODRICK foundation. OpenSky is the stronger Windows UI/capture/input candidate; FreeFall is the stronger source for typed cross-process protocol, Windows-native capture, and separate decider/egress concepts. That is a candidate ranking, not a final implementation decision. Part 1 remains open until the listed call paths, tests, and licenses are checked; no source code is approved for copying yet.
+The references contain useful, independently testable patterns, but neither is a complete GODRICK foundation. OpenSky is the stronger Windows UI/capture/input candidate; FreeFall is the stronger source for typed cross-process protocol, Windows-native capture, and separate decider/egress concepts. That is a candidate ranking, not approval to copy code. The Part 2 Electron shell is provisional and contains no upstream code. Part 1 remains open until listed call paths, tests, and licenses are checked; no source code is approved for reuse yet.

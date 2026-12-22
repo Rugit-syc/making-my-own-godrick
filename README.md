@@ -4,7 +4,7 @@ GODRICK is a Windows-first personal AI operating system for Rugved. It will coor
 
 ## Project status
 
-Part 0, repository foundation, is in progress. No Godrick runtime code exists yet. The current workspace still contains an Ideavo Next.js starter; it is not the selected desktop architecture. Architecture selection follows the source audit.
+Part 2 has a minimal local-only Electron shell. It has no AI provider, screen capture, microphone, or desktop input. The root workspace still contains an Ideavo Next.js starter; it is not the selected desktop architecture. The shell decision is provisional while Part 1 audit items remain open.
 
 ## Start here
 
@@ -15,14 +15,23 @@ Part 0, repository foundation, is in progress. No Godrick runtime code exists ye
 
 ## Current workspace checks
 
-The starter workspace currently supports:
+The root starter currently supports:
 
 ```sh
 bun install --frozen-lockfile
 bun run typecheck
 ```
 
-These checks validate the existing starter only. They do not prove that a Windows desktop app builds or runs.
+These checks validate the existing starter only. They do not prove that the Windows desktop app builds or runs.
+
+The desktop package has separate checks. Run them from `apps/desktop`:
+
+```sh
+bun install --frozen-lockfile
+bun run check
+```
+
+`bun run start` launches Electron where a desktop display is available. The current sandbox has not verified a Windows launch.
 
 ## Safety and reuse
 

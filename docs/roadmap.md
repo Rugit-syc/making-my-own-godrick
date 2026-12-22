@@ -75,8 +75,8 @@ Prove user opt-in -> local capture/redaction -> approved route -> validated acti
 
 ## Dependency order
 
-Part 0 precedes Part 1. Part 1 gates reuse and the Part 2 architecture decision. Parts 3-6 depend on the shell and permission lifecycle. Parts 7-8 can use mocks until orchestration exists. Part 9 consumes tested APIs. Part 10 runs continuously. Part 11 follows component evidence.
+Part 0 precedes Part 1. Part 1 gates all upstream reuse. The Part 2 shell is provisional because it uses no upstream code or provider route; keep it provisional until the audit closes. Parts 3-6 depend on that audit, the shell, and permission lifecycle. Parts 7-8 can use mocks until orchestration exists. Part 9 consumes tested APIs. Part 10 runs continuously. Part 11 follows component evidence.
 
 ## Current next action
 
-Part 0 is documented locally. Part 1 has a first source audit in `docs/source-audit.md`; its open evidence items must close before Part 2 selects an architecture. Keep the existing Next.js starter untouched until that decision. Do not edit upstream references.
+Part 1 has a first source audit in `docs/source-audit.md`; open source-reuse evidence remains gated. Part 2 has a provisional local-only Electron shell decision in `docs/adr/0001-local-only-desktop-shell.md`. Keep upstream references unchanged. Verify the shell boundary and Windows runtime before adding capture, microphone, input, or model services.

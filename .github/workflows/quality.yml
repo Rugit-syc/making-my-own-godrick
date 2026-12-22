@@ -17,3 +17,7 @@ jobs:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
+      - run: bun install --frozen-lockfile
+        working-directory: apps/desktop
+      - run: bun run check
+        working-directory: apps/desktop

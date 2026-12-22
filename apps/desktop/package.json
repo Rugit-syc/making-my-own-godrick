@@ -1,0 +1,14 @@
+{
+  "name": "godrick-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-only GODRICK Windows desktop shell",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/bridge.cjs && node --check src/network-policy.cjs && node --check src/security-boundary.cjs && node --check src/status.cjs && node --check src/renderer/app.js && node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

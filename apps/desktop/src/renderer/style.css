@@ -1,0 +1,261 @@
+:root {
+  color-scheme: dark;
+  --ink: #e5e8df;
+  --muted: #8b968d;
+  --line: rgba(204, 220, 200, 0.12);
+  --panel: rgba(16, 25, 22, 0.86);
+  --mint: #9cf0bf;
+  --amber: #efb45b;
+  font-family: Bahnschrift, "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 78% 10%, rgba(74, 128, 100, 0.22), transparent 42%),
+    linear-gradient(135deg, #101815, #0a100e 64%, #17130d);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgba(205, 231, 207, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(205, 231, 207, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.console {
+  width: min(100%, 1120px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px clamp(22px, 5vw, 64px) 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead,
+.session,
+.sensors,
+.sensors div,
+footer {
+  display: flex;
+  align-items: center;
+}
+
+.masthead {
+  gap: 14px;
+  height: 42px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+
+.mark {
+  width: 27px;
+  height: 27px;
+  border: 1px solid rgba(156, 240, 191, 0.55);
+  color: var(--mint);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mark span {
+  color: var(--amber);
+}
+
+.wordmark,
+.eyebrow,
+.card-label,
+.session,
+.sensors,
+footer {
+  font-family: Consolas, "Cascadia Code", monospace;
+  letter-spacing: 0.075em;
+}
+
+.wordmark {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wordmark span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 400;
+  margin-left: 9px;
+}
+
+.session {
+  margin-left: auto;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.session i,
+.lamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 12px rgba(156, 240, 191, 0.6);
+}
+
+.hero {
+  padding: clamp(70px, 14vh, 138px) 0 44px;
+  max-width: 700px;
+  animation: reveal 500ms ease-out both;
+}
+
+.eyebrow {
+  color: var(--amber);
+  font-size: 10px;
+  margin: 0 0 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(46px, 7vw, 82px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+}
+
+h1 em {
+  color: var(--mint);
+  font-style: normal;
+}
+
+.intro {
+  max-width: 510px;
+  margin: 24px 0 0;
+  color: #a9b3aa;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  animation: reveal 600ms 90ms ease-out both;
+}
+
+.status-card {
+  min-height: 142px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.status-card.primary {
+  border-color: rgba(156, 240, 191, 0.26);
+  background: linear-gradient(145deg, rgba(28, 49, 39, 0.92), var(--panel));
+}
+
+.card-label {
+  color: var(--muted);
+  font-size: 9px;
+  margin: 0 0 15px;
+}
+
+.status-card strong {
+  color: var(--mint);
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+}
+
+.status-card span {
+  margin-top: auto;
+  padding-top: 13px;
+  color: #8f9a91;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.sensors {
+  margin-top: 16px;
+  padding: 17px 18px;
+  gap: 26px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  animation: reveal 650ms 160ms ease-out both;
+}
+
+.sensors div {
+  gap: 8px;
+}
+
+.sensors b {
+  color: #d2d9d0;
+  font-size: 9px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.lamp.off {
+  background: #59635d;
+  box-shadow: none;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 36px;
+  justify-content: space-between;
+  color: #6e7b72;
+  font-size: 8px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-card {
+    min-height: 112px;
+  }
+
+  .sensors {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
