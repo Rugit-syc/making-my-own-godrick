@@ -35,11 +35,11 @@ Acceptance: a Windows launch and IPC boundary are tested; no screen, microphone,
 
 ### Part 3 - Controlled desktop input
 
-The first slice defines a strict, frame-bound request contract only (`apps/desktop/src/action-contract.cjs`). It has no native dispatcher and never marks a request executable. Add a real driver only after Part 1's source/license gate and Windows smoke pass. Then require target identity checks, user takeover, cancellation, approval, key-release cleanup, and password-field refusal. Test pointer restoration, focus changes, stale targets, and races on Windows.
+The first slice defines a strict, frame-bound request contract only (`apps/desktop/src/action-contract.cjs`). It has no native dispatcher and never marks a request executable. Part 3's contract slice is complete; the Windows executor remains blocked on Part 1's source/license gate and Windows verification. A future driver must add target identity checks, user takeover, cancellation, approval, key-release cleanup, and password-field refusal, with pointer/focus/race tests on Windows.
 
 ### Part 4 - Screen capture and privacy
 
-Add explicit capture start/stop, visible status, display/window selection, local sampling/OCR, minimal crops, redaction, payload review, and immediate release on stop or error.
+Started with a pure off/pending/approved consent contract (`apps/desktop/src/capture-contract.cjs`). It has no capture backend and always reports `captureActive: false`. Keep it disconnected from Electron IPC until the Part 1 audit closes. A later slice must add explicit capture start/stop, visible status, display/window selection, local sampling/OCR, minimal crops, redaction, payload review, and immediate release on stop or error.
 
 Acceptance: tests prove no capture before opt-in or after stop, and model payload contains only approved redacted context.
 
@@ -75,8 +75,8 @@ Prove user opt-in -> local capture/redaction -> approved route -> validated acti
 
 ## Dependency order
 
-Part 0 precedes Part 1. Part 1 gates all upstream reuse. The Part 2 shell is provisional because it uses no upstream code or provider route; keep it provisional until the audit closes. Parts 3-6 depend on that audit, the shell, and permission lifecycle. Parts 7-8 can use mocks until orchestration exists. Part 9 consumes tested APIs. Part 10 runs continuously. Part 11 follows component evidence.
+Part 0 precedes Part 1. Part 1 gates upstream reuse and live desktop capabilities. Contract-only Parts 3-4 may proceed without upstream code, but stay inert and unconnected. The Part 2 shell is provisional because it has no upstream code or provider route. Any native input or capture backend requires the audit gate and Windows tests first. Parts 5-11 follow the dependencies above.
 
 ## Current next action
 
-Part 1 has a first source audit in `docs/source-audit.md`; open source-reuse evidence remains gated. Part 2 has a provisional local-only Electron shell decision in `docs/adr/0001-local-only-desktop-shell.md`. Keep upstream references unchanged. Verify the shell boundary and Windows runtime before adding capture, microphone, input, or model services.
+Part 3's request contract is complete but has no dispatcher. Part 4's consent contract is started but has no capture backend. Part 1 audit remains open; the provisional Electron shell still needs Windows smoke evidence. Keep these contracts inert until source/license gates close and Windows tests pass.
