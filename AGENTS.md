@@ -30,6 +30,13 @@
 - **Build Command**: Do NOT run the build command unless the user explicitly requests it
 - **Default Verification**: Use typecheck as the standard post-completion verification step
 
+## GODRICK Project Rules
+- Treat the GODRICK master specification in Jarvis MCP project `GODRICK` as authoritative. Read its latest context before project work and post durable progress there.
+- Apply the `caveman` skill for concise communication and the `karpathy-guidelines` skill for coding decisions throughout this project. Keep technical facts and literals exact; prefer minimal, evidence-driven changes.
+- Before Rugved explicitly says `START`, discuss, inspect, audit, and plan only. Do not begin implementation.
+- Treat `.ideavo/vendor/freefall` and `.ideavo/vendor/opensky` as upstream reference sources. Do not modify upstream files; record provenance and license obligations for any code considered for reuse.
+- Verify security claims from source and tests. Never claim a component is safe or a feature works without evidence.
+
 <!-- BEGIN:nextjs-agent-rules -->
  
 # This is NOT the Next.js you know
