@@ -15,6 +15,12 @@ Use this with `docs/source-provenance.md`, the GODRICK master spec in Jarvis, an
 
 Project MIT notices do not cover third-party dependencies, bundled binaries, or model weights. Review their licenses independently before distribution.
 
+## Current checkout recheck (2026-12-25)
+
+- FreeFall remains 770 tracked files under `.ideavo/vendor/freefall`.
+- OpenSky is initialized at the recorded commit `5c2ade734129fccf3c625f95fe31f2262b5455cc`; its source remains reference-only.
+- `.github/workflows/quality.yml` defines a Windows job that runs desktop checks and Electron smoke. No Windows run result was observed in this session. The sandbox is Linux and `gh` is unavailable, so local Linux smoke success is not Windows validation.
+
 ## Architecture summary
 
 | Reference | Main architecture | Windows capability | GODRICK fit |
