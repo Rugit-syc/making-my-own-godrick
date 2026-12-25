@@ -2,7 +2,7 @@
 
 ## Scope and evidence limits
 
-This is a source-level Part 1 audit of the two supplied references. It maps candidate components for GODRICK; it does not authorize copying, establish runtime behavior, or certify either project as secure. The audit inspected selected implementation, documentation, and test paths. No upstream tests, builds, desktop apps, model servers, provider calls, microphones, or input actions were run.
+This is a source-level Part 1 audit of the two supplied references. It maps candidate components for GODRICK; it does not authorize copying, establish runtime behavior, or certify either project as secure. The audit inspected selected implementation, documentation, and test paths. This session ran selected fixture-only protocol/parity tests; no upstream app, model server, provider call, microphone, or input action was run.
 
 Use this with `docs/source-provenance.md`, the GODRICK master spec in Jarvis, and the detailed handoff in Jarvis entry `#37`. The code belongs to different architectures. Do not merge both full applications or reuse their branding.
 
@@ -19,7 +19,7 @@ Project MIT notices do not cover third-party dependencies, bundled binaries, or 
 
 - FreeFall remains 770 tracked files under `.ideavo/vendor/freefall`.
 - OpenSky is initialized at the recorded commit `5c2ade734129fccf3c625f95fe31f2262b5455cc`; its source remains reference-only.
-- `.github/workflows/quality.yml` defines a Windows job that runs desktop checks and Electron smoke. No Windows run result was observed in this session. The sandbox is Linux and `gh` is unavailable, so local Linux smoke success is not Windows validation.
+- `.github/workflows/quality.yml` defines a Windows job that runs desktop checks and Electron smoke. No Windows run result was observed. GitHub CLI 2.108.0 is installed locally but unauthenticated; local Linux smoke success is not Windows validation.
 
 ## Architecture summary
 
@@ -28,7 +28,7 @@ Project MIT notices do not cover third-party dependencies, bundled binaries, or 
 | FreeFall | Python brain, Rust clients, macOS Swift UI; JSON-schema WebSocket between brain and client (`.ideavo/vendor/freefall/protocol/README.md:3-7`) | Rust client has capture, input, and UI Automation backends, but is headless and refuses Drive mode because it lacks a consent UI (`clients/windows/README.md:1-10,70-74`) | Useful native safety and capture patterns; not a complete Windows desktop product |
 | OpenSky | Electron main process, isolated renderer/preload, local native bindings, helper processes | Windows overlay, capture, Koffi input, UI Automation, local Whisper/model services, and packaging | Better shell/UI candidate if Part 2 selects Electron; not a drop-in GODRICK app and not compliant with GODRICK privacy defaults as-is |
 
-No architecture is selected yet. Avoid duplicating native input or capture backends. Part 2 must choose one authority for each capability and document the boundary in an ADR.
+The Electron shell is selected provisionally for Part 2 under ADR 0001; no upstream source is copied. Avoid duplicating native input or capture backends. Keep one authority for each capability and document any boundary change in an ADR.
 
 ## Feature audit and disposition
 
@@ -110,10 +110,10 @@ No architecture is selected yet. Avoid duplicating native input or capture backe
 ## Open audit items before upstream reuse or Part 3
 
 1. Source-level capture/audio/provider and important child/network/update paths are mapped; static searches are not exhaustive and prove no runtime egress guarantee for either upstream.
-2. Selected OpenSky mocked tests passed. FreeFall tests could not run because pytest/Cargo are absent. Do not infer Windows or provider runtime behavior from unit tests.
-3. FreeFall token-backed HMAC path and cross-language vectors are source-confirmed; unowned pre-existing brains remain unverified. Full Windows handshake tests are blocked by unavailable Rust/Python test tools.
+2. Selected OpenSky mocked tests passed in the earlier audit. This session ran FreeFall fixture-only Python protocol/gate/line suites (26 passed) and selected Rust protocol/core/gate/line/pycompat conformance suites (91 passed; one debug-only backtracking case was ignored, while the optimized backtracking target passed both tests). The full FreeFall suite was not run because it includes provider, microphone, capture, input, update, and platform-specific tests. Do not infer Windows or provider runtime behavior from these tests.
+3. FreeFall token-backed HMAC path and cross-language vectors are source-confirmed; unowned pre-existing brains remain unverified. Full Windows handshake tests and Swift tests remain unrun; the sandbox is Linux.
 4. Model metadata identifies Qwen Apache-2.0 and Parakeet/Canary CC-BY-4.0 declarations. ONNX Whisper model repo lacks license metadata; transitive dependency and remaining bundled binary terms remain unresolved.
-5. Windows Electron smoke is wired in `.github/workflows/quality.yml` but has not run. Current Linux sandbox lacks Windows tooling and Electron launch dependency `libatk-bridge-2.0.so.0`.
+5. Windows Electron smoke is wired in `.github/workflows/quality.yml`, but its run result is not verified. GitHub CLI is installed but unauthenticated. Linux Electron smoke passed under Xvfb with temporary local Debian runtime libraries; this is not Windows evidence.
 6. Review the Part 2 local-only ADR and latest Jarvis spec. Keep new screen, mic, input, model, provider, and updater capabilities blocked until Windows verification and remaining license/data-flow items close.
 
 ## Audit conclusion
