@@ -70,3 +70,37 @@ test("Stop during source enumeration discards results", async () => {
   finish([{ id: "screen:1:0", name: "Display 1" }]);
   await assert.rejects(pending, /Screen capture was stopped/);
 });
+
+test("Stop during frame sampling discards the late frame", async () => {
+  let finish;
+  let sampled = false;
+  const capturer = {
+    getSources: (options) => {
+      if (options.thumbnailSize.width === 0) {
+        return Promise.resolve([{ id: "screen:1:0", name: "Display 1" }]);
+      }
+      return new Promise((resolve) => (finish = resolve));
+    },
+  };
+  const capture = new CaptureCoordinator(capturer, createCaptureContract());
+  const ticket = capture.requestApproval();
+  capture.approve(ticket);
+  await capture.listScreens();
+
+  const pending = capture.captureOne("screen:1:0");
+  capture.stop();
+  finish([
+    {
+      id: "screen:1:0",
+      thumbnail: {
+        toDataURL() {
+          sampled = true;
+          return "data:image/png;base64,AA==";
+        },
+      },
+    },
+  ]);
+
+  await assert.rejects(pending, /Screen capture was stopped/);
+  assert.equal(sampled, false);
+});
