@@ -72,6 +72,10 @@ class CaptureCoordinator {
     }
   }
 
+  snapshot() {
+    return this.contract.snapshot();
+  }
+
   stop() {
     this.sources.clear();
     this.capturedGeneration = null;

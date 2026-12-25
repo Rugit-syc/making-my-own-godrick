@@ -39,7 +39,7 @@ The first slice defines a strict, frame-bound request contract only (`apps/deskt
 
 ### Part 4 - Screen capture and privacy
 
-Started with a pure off/pending/approved consent contract (`apps/desktop/src/capture-contract.cjs`). It has no capture backend and always reports `captureActive: false`. Keep it disconnected from Electron IPC until the Part 1 audit closes. A later slice must add explicit capture start/stop, visible status, display/window selection, local sampling/OCR, minimal crops, redaction, payload review, and immediate release on stop or error.
+Implemented a consent-gated single-frame path: `capture-contract.cjs` (off/pending/approved), `capture-coordinator.cjs` (approval, thumbnail-free listing, one 1280x720 sample per approval, generation checks so Stop discards in-flight work), five narrow IPC handlers with trusted-frame checks, and a local preview UI. No frame is written to disk, logged, or sent anywhere. Remaining: sensitive-field redaction, crop/region choice, and Windows validation. Do not add continuous capture or model forwarding without a new ADR.
 
 Acceptance: tests prove no capture before opt-in or after stop, and model payload contains only approved redacted context.
 
@@ -79,4 +79,4 @@ Part 0 precedes Part 1. Part 1 gates upstream reuse and live desktop capabilitie
 
 ## Current next action
 
-Part 3's request contract is complete but has no dispatcher. Part 4's consent contract is started but has no capture backend. Part 1 audit remains open; the provisional Electron shell still needs Windows smoke evidence. Keep these contracts inert until source/license gates close and Windows tests pass.
+Part 3's request contract is complete but has no dispatcher. Part 4 has a consent-gated single-frame local capture path with tests, but no redaction or Windows validation. Part 1 audit remains open; the provisional Electron shell still needs Windows smoke evidence. Keep Part 3 inert and do not forward captured frames until those gates close.

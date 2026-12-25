@@ -20,6 +20,7 @@ test("requires approval, lists without thumbnails, and returns one local image",
   ]);
   const capture = new CaptureCoordinator(capturer, createCaptureContract());
   await assert.rejects(capture.listScreens(), /Approve local screen capture first/);
+  assert.deepEqual(capture.snapshot(), { phase: "off", generation: 0, captureActive: false });
 
   const ticket = capture.requestApproval();
   assert.equal(capture.approve(ticket), true);
