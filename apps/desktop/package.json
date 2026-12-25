@@ -6,7 +6,7 @@
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
-    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/bridge.cjs && node --check src/action-contract.cjs && node --check src/capture-contract.cjs && node --check src/network-policy.cjs && node --check src/security-boundary.cjs && node --check src/status.cjs && node --check src/renderer/app.js && node --check test/electron-smoke.cjs && node --test test/*.test.cjs",
+    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/action-contract.cjs && node --check src/capture-contract.cjs && node --check src/network-policy.cjs && node --check src/security-boundary.cjs && node --check src/status.cjs && node --check src/renderer/app.js && node --check test/electron-smoke.cjs && node --test test/*.test.cjs",
     "smoke": "electron test/electron-smoke.cjs"
   },
   "devDependencies": {
