@@ -1,5 +1,5 @@
 const path = require("node:path");
-const { app, BrowserWindow, desktopCapturer, ipcMain, session } = require("electron");
+const { app, BrowserWindow, desktopCapturer, ipcMain, nativeImage, session } = require("electron");
 const { createCaptureContract } = require("./capture-contract.cjs");
 const { CaptureCoordinator } = require("./capture-coordinator.cjs");
 const { installContentsGuards, installSessionGuards } = require("./security-boundary.cjs");
@@ -8,7 +8,7 @@ const { statusSnapshot } = require("./status.cjs");
 
 const rendererRoot = path.join(__dirname, "renderer");
 const entryFile = path.join(rendererRoot, "index.html");
-const capture = new CaptureCoordinator(desktopCapturer, createCaptureContract());
+const capture = new CaptureCoordinator(desktopCapturer, createCaptureContract(), nativeImage);
 
 function currentStatus() {
   return statusSnapshot(capture.snapshot().phase.toUpperCase());
@@ -58,6 +58,10 @@ ipcMain.handle("godrick:screen:list", (event) => {
 ipcMain.handle("godrick:screen:capture", (event, sourceId) => {
   assertTrustedRenderer(event);
   return capture.captureOne(sourceId);
+});
+ipcMain.handle("godrick:screen:transform", (event, edits) => {
+  assertTrustedRenderer(event);
+  return capture.transformCapturedFrame(edits);
 });
 ipcMain.handle("godrick:screen:stop", (event) => {
   assertTrustedRenderer(event);

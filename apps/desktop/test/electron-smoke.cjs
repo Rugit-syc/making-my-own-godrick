@@ -1,7 +1,9 @@
 const assert = require("node:assert/strict");
 const http = require("node:http");
 const path = require("node:path");
-const { app, BrowserWindow, ipcMain, session } = require("electron");
+const { app, BrowserWindow, ipcMain, nativeImage, session } = require("electron");
+const { CaptureCoordinator } = require("../src/capture-coordinator.cjs");
+const { createCaptureContract } = require("../src/capture-contract.cjs");
 const { installContentsGuards, installSessionGuards } = require("../src/security-boundary.cjs");
 const { statusSnapshot } = require("../src/status.cjs");
 
@@ -61,6 +63,33 @@ async function run() {
     );
     await new Promise((resolve) => setTimeout(resolve, 25));
     assert.equal(requests, 0, "session request reached local HTTP server");
+
+    const sourceDataUrl = await window.webContents.executeJavaScript(
+      '(() => { const canvas = document.createElement("canvas"); canvas.width = 4; canvas.height = 4; const context = canvas.getContext("2d"); context.fillStyle = "#fff"; context.fillRect(0, 0, 4, 4); return canvas.toDataURL("image/png"); })()',
+    );
+    await window.webContents.executeJavaScript(
+      `new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(true); image.onerror = () => reject(new Error("CSP blocked local image data")); image.src = ${JSON.stringify(sourceDataUrl)}; })`,
+    );
+    const sourceImage = nativeImage.createFromDataURL(sourceDataUrl);
+    const coordinator = new CaptureCoordinator(
+      { getSources: async () => [{ id: "screen:1:0", name: "Display 1", thumbnail: sourceImage }] },
+      createCaptureContract(),
+      nativeImage,
+    );
+    const ticket = coordinator.requestApproval();
+    assert.equal(coordinator.approve(ticket), true);
+    await coordinator.listScreens();
+    await coordinator.captureOne("screen:1:0");
+    const edited = coordinator.transformCapturedFrame({
+      crop: { x: 0, y: 0, width: 4, height: 4 },
+      masks: [{ x: 0, y: 0, width: 2, height: 4 }],
+      reviewed: true,
+    });
+    const flattened = nativeImage.createFromDataURL(edited.image);
+    assert.deepEqual(flattened.getSize(), { width: 4, height: 4 });
+    const pixels = flattened.toBitmap();
+    assert.ok(pixels.subarray(0, 3).every((channel) => channel === 0), "manual mask was not flattened as black");
+    assert.ok(pixels.subarray(12, 15).every((channel) => channel === 255), "unmasked image region changed");
   } catch (error) {
     console.error(error);
     process.exitCode = 1;

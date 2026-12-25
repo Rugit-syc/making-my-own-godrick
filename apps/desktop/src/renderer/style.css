@@ -340,12 +340,40 @@ h1 em {
   background: rgba(0, 0, 0, 0.22);
 }
 
+.screen-workspace {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: top;
+}
+
+.screen-workspace[hidden],
+.screen-editor[hidden] {
+  display: none;
+}
+
 .capture-preview img {
   display: block;
-  width: 100%;
+  width: auto;
+  height: auto;
+  max-width: 100%;
   max-height: min(56vh, 520px);
   object-fit: contain;
   background: #080c0a;
+}
+
+.screen-workspace canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.screen-workspace canvas[hidden] {
+  display: none;
 }
 
 .capture-preview figcaption {
@@ -353,6 +381,58 @@ h1 em {
   color: var(--muted);
   font: 9px Consolas, "Cascadia Code", monospace;
   letter-spacing: 0.07em;
+}
+
+.screen-editor {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.screen-editor .edit-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.screen-editor button {
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 3px;
+  font: 600 10px Consolas, "Cascadia Code", monospace;
+  cursor: pointer;
+}
+
+.screen-editor button[aria-pressed="true"] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.screen-editor button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.screen-editor .review-confirm {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  color: #cbd4ca;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.review-confirm input {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  accent-color: var(--mint);
+}
+
+.screen-editor > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .lamp.off {

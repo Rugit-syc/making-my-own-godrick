@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
     />
     <title>GODRICK</title>
     <link rel="stylesheet" href="./style.css" />
@@ -24,7 +24,7 @@
         <h1 id="title">Your machine.<br /><em>Your rules.</em></h1>
         <p class="intro">
           Godrick is being built local-first. No model provider is connected.
-          Nothing can capture your screen, open your microphone, or control input yet.
+          Screen capture stays off until approval. Microphone and desktop input remain off.
         </p>
       </section>
 
@@ -56,7 +56,7 @@
         <div class="capture-heading">
           <p class="eyebrow">PART 04 / LOCAL SCREEN SAMPLE</p>
           <h2 id="capture-title">One frame. Your approval.</h2>
-          <p>Screen names load without thumbnails. Electron may briefly create thumbnails for all displays to capture the one you choose. Only that frame is shown; nothing is saved, uploaded, or sent to a model.</p>
+          <p>Approve one local frame. Review it, select an optional crop, and manually mark sensitive areas. No automatic detector or model route exists. Stop clears the preview.</p>
         </div>
         <div class="capture-controls">
           <button id="screen-request" class="primary-button" type="button">Request one-frame approval</button>
@@ -68,14 +68,30 @@
         </div>
         <p id="screen-message" class="capture-message" role="status" aria-live="polite">Screen capture is off.</p>
         <figure id="screen-preview" class="capture-preview" hidden>
-          <img id="screen-image" alt="One local screen frame. It is not uploaded or saved." />
-          <figcaption>LOCAL SAMPLE / MEMORY ONLY / CLEAR WITH STOP</figcaption>
+          <div id="screen-workspace" class="screen-workspace" hidden>
+            <img id="screen-image" alt="One local screen frame. It is not uploaded or saved." />
+            <canvas id="screen-annotations" aria-label="Crop and manual redaction selections"></canvas>
+          </div>
+          <figcaption id="screen-caption">LOCAL SAMPLE / MEMORY ONLY / CLEAR WITH STOP</figcaption>
         </figure>
+        <div id="screen-editor" class="screen-editor" hidden>
+          <div class="edit-tools" role="group" aria-label="Frame edit tool">
+            <button id="crop-tool" class="secondary-button" type="button" aria-pressed="true">Select crop</button>
+            <button id="mask-tool" class="secondary-button" type="button" aria-pressed="false">Mark sensitive area</button>
+            <button id="clear-edits" class="secondary-button" type="button">Clear selections</button>
+          </div>
+          <label class="review-confirm">
+            <input id="review-confirm" type="checkbox" />
+            I reviewed this frame and marked sensitive areas that must be hidden.
+          </label>
+          <button id="screen-apply" class="primary-button" type="button" disabled>Apply crop and masks</button>
+          <p>Manual masking only. Review every visible area. No OCR or automatic sensitive-field detection.</p>
+        </div>
       </section>
 
       <footer>
         <span>PART 02 / TRUST BOUNDARY</span>
-        <span>NO CLOUD ROUTES &nbsp;/&nbsp; NO CAPTURE &nbsp;/&nbsp; NO ACTIONS</span>
+        <span>NO CLOUD ROUTES &nbsp;/&nbsp; MIC OFF &nbsp;/&nbsp; NO ACTIONS</span>
       </footer>
     </main>
   </body>

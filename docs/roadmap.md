@@ -39,9 +39,9 @@ The first slice defines a strict, frame-bound request contract only (`apps/deskt
 
 ### Part 4 - Screen capture and privacy
 
-Implemented a consent-gated single-frame path: `capture-contract.cjs` (off/pending/approved), `capture-coordinator.cjs` (approval, thumbnail-free listing, one 1280x720 sample per approval, generation checks so Stop discards in-flight work), five narrow IPC handlers with trusted-frame checks, and a local preview UI. No frame is written to disk, logged, or sent anywhere. Remaining: sensitive-field redaction, crop/region choice, and Windows validation. Do not add continuous capture or model forwarding without a new ADR.
+Implemented a consent-gated single-frame path: `capture-contract.cjs` (off/pending/approved), `capture-coordinator.cjs` (approval, thumbnail-free listing, one 1280x720 sample per approval, generation checks so Stop discards in-flight work), trusted-frame IPC, and a local preview UI. The user can select a crop and draw up to 32 opaque manual masks. The main process validates bounds and review confirmation, flattens edits to PNG, and drops its retained raw image after successful transform or Stop. Raw pixels remain visible locally while the user reviews the frame. There is no OCR or automatic sensitive-field detection, no disk write, log, provider route, or model forwarding. Windows validation remains open. Do not add continuous capture or model forwarding without a new ADR.
 
-Acceptance: tests prove no capture before opt-in or after stop, and model payload contains only approved redacted context.
+Acceptance: tests prove no capture before opt-in or after stop, invalid edits fail closed, manual masks flatten as opaque pixels, and future model payload contains only approved redacted context. Automated sensitive-field detection is not implemented.
 
 ### Part 5 - Provider adapters and routing
 
@@ -79,4 +79,4 @@ Part 0 precedes Part 1. Part 1 gates upstream reuse and live desktop capabilitie
 
 ## Current next action
 
-Part 3's request contract is complete but has no dispatcher. Part 4 has a consent-gated single-frame local capture path with tests, but no redaction or Windows validation. Part 1 audit remains open; the provisional Electron shell still needs Windows smoke evidence. Keep Part 3 inert and do not forward captured frames until those gates close.
+Part 3's request contract is complete but has no dispatcher. Part 4 has a consent-gated single-frame local capture path, crop, and user-drawn masks; automatic detection and Windows validation remain open. Part 1 audit remains open; the provisional Electron shell still needs Windows smoke evidence. Keep Part 3 inert and do not forward captured frames until those gates close.

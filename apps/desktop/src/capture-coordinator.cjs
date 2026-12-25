@@ -1,13 +1,16 @@
 const SCREEN_NAMES = { width: 0, height: 0 };
 const SCREEN_SAMPLE = { width: 1280, height: 720 };
+const { normalizeCaptureEdits } = require("./capture-transform.cjs");
 
 class CaptureCoordinator {
-  constructor(desktopCapturer, contract) {
+  constructor(desktopCapturer, contract, nativeImage) {
     this.desktopCapturer = desktopCapturer;
     this.contract = contract;
+    this.nativeImage = nativeImage;
     this.sources = new Map();
     this.capturedGeneration = null;
     this.captureInFlight = null;
+    this.frame = null;
   }
 
   requestApproval() {
@@ -65,11 +68,61 @@ class CaptureCoordinator {
       if (typeof image !== "string" || !image.startsWith("data:image/")) {
         throw new Error("Electron returned an invalid local screen sample.");
       }
+      const size = source.thumbnail.getSize();
+      if (!Number.isSafeInteger(size?.width) || !Number.isSafeInteger(size?.height) || size.width < 1 || size.height < 1) {
+        throw new Error("Electron returned an invalid screen size.");
+      }
       this.capturedGeneration = generation;
-      return { name: selected.name, image };
+      this.frame = { generation, image: source.thumbnail, name: selected.name, size };
+      return { name: selected.name, image, width: size.width, height: size.height };
     } finally {
       if (this.captureInFlight === generation) this.captureInFlight = null;
     }
+  }
+
+  transformCapturedFrame(edits) {
+    this.requireApproval();
+    const generation = this.contract.snapshot().generation;
+    if (!this.frame || this.frame.generation !== generation) {
+      throw new Error("Capture a current frame before applying edits.");
+    }
+
+    const normalized = normalizeCaptureEdits(edits, this.frame.size);
+    const cropped = this.frame.image.crop(normalized.crop);
+    if (!cropped || cropped.isEmpty()) throw new Error("The selected crop is empty.");
+    const bitmap = cropped.toBitmap();
+    const pixelCount = normalized.crop.width * normalized.crop.height;
+    if (!Buffer.isBuffer(bitmap) || bitmap.length !== pixelCount * 4) {
+      throw new Error("Electron returned an unsupported bitmap format.");
+    }
+    for (const mask of normalized.masks) {
+      for (let y = mask.y; y < mask.y + mask.height; y++) {
+        for (let x = mask.x; x < mask.x + mask.width; x++) {
+          const offset = (y * normalized.crop.width + x) * 4;
+          bitmap[offset] = 0;
+          bitmap[offset + 1] = 0;
+          bitmap[offset + 2] = 0;
+          bitmap[offset + 3] = 255;
+        }
+      }
+    }
+    const flattened = this.nativeImage.createFromBitmap(bitmap, {
+      width: normalized.crop.width,
+      height: normalized.crop.height,
+    });
+    if (!flattened || flattened.isEmpty()) throw new Error("Could not apply local image edits.");
+    const png = flattened.toPNG();
+    if (!Buffer.isBuffer(png) || png.length === 0) throw new Error("Could not encode the edited frame.");
+
+    const result = {
+      name: this.frame.name,
+      image: `data:image/png;base64,${png.toString("base64")}`,
+      width: normalized.crop.width,
+      height: normalized.crop.height,
+      redactionCount: normalized.masks.length,
+    };
+    this.frame = null;
+    return result;
   }
 
   snapshot() {
@@ -80,6 +133,7 @@ class CaptureCoordinator {
     this.sources.clear();
     this.capturedGeneration = null;
     this.contract.stop();
+    this.frame = null;
   }
 
   isApproved() {
