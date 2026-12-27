@@ -34,7 +34,7 @@
 - Treat the GODRICK master specification in Jarvis MCP project `GODRICK` as authoritative. Read its latest context before project work and post a detailed, self-contained record of all work to Jarvis after every work session; include exact state, files, findings, blockers, verification, and next action so another AI can continue without redoing research.
 - Apply the `caveman` skill for concise communication and the `karpathy-guidelines` skill for coding decisions throughout this project. Keep technical facts and literals exact; prefer minimal, evidence-driven changes.
 - Before Rugved explicitly says `START`, discuss, inspect, audit, and plan only. Do not begin implementation.
-- Treat `.ideavo/vendor/freefall` and `.ideavo/vendor/opensky` as upstream reference sources. Do not modify upstream files; record provenance and license obligations for any code considered for reuse.
+- Treat `.ideavo/vendor/freefall`, `.ideavo/vendor/opensky`, `.ideavo/vendor/openjarvis`, and `.ideavo/vendor/openultron` as immutable upstream reference sources. Do not modify upstream files; record exact pinned revisions, provenance, and license obligations for any code considered for reuse.
 - Verify security claims from source and tests. Never claim a component is safe or a feature works without evidence.
 
 <!-- BEGIN:nextjs-agent-rules -->

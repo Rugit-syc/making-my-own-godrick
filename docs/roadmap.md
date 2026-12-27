@@ -1,8 +1,12 @@
 # GODRICK Roadmap
 
+## 2026-12-27 plan amendment
+
+Rugved authorized the sidecar plan in Jarvis handoff #61. It replaces the earlier from-scratch engine assumption and supersedes conflicting architecture in #35/#38. Keep the existing Electron application as the trusted shell; do not fork-and-replace it. OpenUltron/OpenJarvis source is not pinned or present yet, so the sidecar decision is not implemented and no upstream code may be copied until the new audit gate passes. The exact P0/P1b/ADR/P2b/P5/P4b/P6/P3 order is below.
+
 ## Product boundary
 
-Build an independent Windows desktop assistant. Godrick owns the operator experience, routing, memory, skills, privacy boundary, and controlled actions. AI providers are replaceable brains; native desktop components are controlled hands. Do not treat either reference application as the product or copy it wholesale.
+Godrick owns identity, UI, routing, memory, privacy boundary, settings, lifecycle, and orchestration. The existing Electron application is the trusted shell and supervisor. OpenUltron is the planned local engine sidecar; OpenJarvis supplies candidate agents, tools, memory, skills, connectors, and evaluations. The engine and brains stay replaceable. Do not fork-and-replace the Electron app or copy upstream code wholesale.
 
 ## Working rules
 
@@ -23,31 +27,31 @@ Acceptance: repo rules and provenance are discoverable; reference sources have e
 
 ### Part 1 - Source audit and reuse map
 
-Trace Windows capture, input/UI Automation, overlay/IPC, voice, local inference, provider routing, credentials, updates, telemetry, browser control, dependencies, licenses, and tests. Cite paths and lines. Classify each candidate as copy, adapt, rewrite, or reject. Do not copy code before the audit gate passes.
+Trace Windows capture, input/UI Automation, overlay/IPC, voice, local inference, provider routing, credentials, updates, telemetry, browser control, dependencies, licenses, and tests. `docs/source-audit.md` covers FreeFall/OpenSky. `docs/source-audit-openultron.md` is the new source register for OpenUltron/OpenJarvis. Cite pinned source paths and lines. Classify each candidate as adopt, adapt, or reject. Do not copy code before the audit gate passes.
 
-Acceptance: `docs/source-audit.md` records evidence, test coverage, license obligations, risks, and unresolved questions. Static inspection is not a security certification.
+Acceptance: both audit files record source-backed evidence, test coverage, license/NOTICE obligations, risks, disabled features, and unresolved questions. The OpenUltron/OpenJarvis gate is currently blocked because no URL/tag or checkout is available. Static inspection is not a security certification.
 
 ### Part 2 - Windows app shell and trust boundary
 
-Choose Electron or an alternative only after an architecture decision record. Establish a main-process authority, sandboxed renderer, strict IPC, local navigation policy, lifecycle cleanup, and visible permission controls.
+The Electron shell and trust boundary already exist under `apps/desktop`. Add the tray and lifecycle supervisor. The supervisor owns on-demand sidecar start/stop; no sidecar at idle, no auto-start, and no orphan child process. Keep the renderer local-only and preserve strict IPC. Do not install or launch OpenUltron in the current audit/ADR session.
 
-Acceptance: a Windows launch and IPC boundary are tested; no screen, microphone, or input permission is active without user action.
+Acceptance: Windows launch, tray, process teardown, IPC, and permissions are tested on the target laptop; idle has only the tray and stays under 40 MB; no capture, microphone, or input starts without user action.
 
 ### Part 3 - Controlled desktop input
 
-The first slice defines a strict, frame-bound request contract only (`apps/desktop/src/action-contract.cjs`). It has no native dispatcher and never marks a request executable. Part 3's contract slice is complete; the Windows executor remains blocked on Part 1's source/license gate and Windows verification. A future driver must add target identity checks, user takeover, cancellation, approval, key-release cleanup, and password-field refusal, with pointer/focus/race tests on Windows.
+The strict, frame-bound request contract remains inert. No native dispatcher is added before the revised order reaches P3, after P4b and P6. A future driver must add target identity checks, user takeover, cancellation, approval, key-release cleanup, and password-field refusal, with pointer/focus/race tests on Windows.
 
 ### Part 4 - Screen capture and privacy
 
-Implemented a consent-gated single-frame path: `capture-contract.cjs` (off/pending/approved), `capture-coordinator.cjs` (approval, thumbnail-free listing, one 1280x720 sample per approval, generation checks so Stop discards in-flight work), trusted-frame IPC, and a local preview UI. The user can select a crop and draw up to 32 opaque manual masks. The main process validates bounds and review confirmation, flattens edits to PNG, and drops its retained raw image after successful transform or Stop. Raw pixels remain visible locally while the user reviews the frame. There is no OCR or automatic sensitive-field detection, no disk write, log, provider route, or model forwarding. Windows validation remains open. Do not add continuous capture or model forwarding without a new ADR.
+Implemented single-frame capture remains the contract: visible approval, one sample per approval, Stop invalidation, local preview, optional crop, and up to 32 manual opaque masks. No continuous capture or WebRTC feed is added before Part 4b, after the vertical slice. Screen payloads do not reach a brain in the current slice. No OCR or automatic sensitive-field detection exists. Windows validation remains open.
 
-Acceptance: tests prove no capture before opt-in or after stop, invalid edits fail closed, manual masks flatten as opaque pixels, and future model payload contains only approved redacted context. Automated sensitive-field detection is not implemented.
+Acceptance: tests prove no capture before opt-in or after Stop, invalid edits fail closed, masks flatten as opaque pixels, and teardown drops the retained frame. Part 4b needs separate live-stream consent, destination disclosure, rate policy, and Windows tests before any brain receives frames.
 
 ### Part 5 - Provider adapters and routing
 
-Add mock/local provider paths first, capability and cost metadata, context-preserving routing/fallback, and secret-safe credentials. Keep DeepSeek discussion-only and GPT Luna coding-only behind Rugved's explicit `START` instruction.
+P5a defines the provider interface and mock. P5b adds one Electron-partitioned account, one site, one turn at a time. P5c adds account health/rotation at turn boundaries and the explicitly no-cost key fallback. Use Electron `BrowserWindow` sessions, not Playwright or another browser. Keep keys out of the renderer; fail closed if a route can charge.
 
-Acceptance: deterministic routing and failure tests; no paid provider call by default.
+Acceptance: mock routing and error tests; partition isolation; one pool window maximum; teardown on turn/idle; unlisted hosts rejected; no paid route by default. Browser automation is DOM automation, not a supported provider API; disable sites if terms prohibit the use.
 
 ### Part 6 - Voice
 
@@ -75,8 +79,8 @@ Prove user opt-in -> local capture/redaction -> approved route -> validated acti
 
 ## Dependency order
 
-Part 0 precedes Part 1. Part 1 gates upstream reuse and live desktop capabilities. Contract-only Parts 3-4 may proceed without upstream code, but stay inert and unconnected. The Part 2 shell is provisional because it has no upstream code or provider route. Any native input or capture backend requires the audit gate and Windows tests first. Parts 5-11 follow the dependencies above.
+Revised order from Jarvis #61: P0 Part 4 commit/push -> P1b OpenUltron/OpenJarvis audit -> ADRs -> P2b tray + lifecycle supervisor -> P5a provider interface + mock -> P5b one site/one account -> P5c rotation + key fallback -> P4b continuous screen -> P6 voice -> P3 input -> P7/P8/P9 -> P10/P11. Phone follows the vertical slice. Part 1 source/license and Windows gates remain; no source reuse before the source-backed audit.
 
 ## Current next action
 
-Part 3's request contract is complete but has no dispatcher. Part 4 has a consent-gated single-frame local capture path, crop, and user-drawn masks; automatic detection and Windows validation remain open. Part 1 audit remains open; the provisional Electron shell still needs Windows smoke evidence. Keep Part 3 inert and do not forward captured frames until those gates close.
+P0 Part 4 code is already present in commit `195d215`; the current branch was pushed/up-to-date, so the requested push was a no-op and did not trigger a new workflow. P1b audit and ADRs are the current session deliverables. The OpenUltron/OpenJarvis source URL/tag is still missing; Windows workflow status must be read by Rugved in GitHub UI. No sidecar, pool, capture, voice, or input code is added in this session.

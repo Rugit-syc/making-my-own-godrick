@@ -1,8 +1,10 @@
 # ADR 0001: Local-Only Windows Desktop Shell
 
-- Status: accepted for Part 2 only
+- Status: accepted for the initial Part 2 shell only; engine and browser-network decisions are superseded by ADR 0002 and ADR 0003, and capture scope is amended by ADR 0004
 - Date: 2026-12-22
 - Scope: desktop shell and trust boundary; not capture, input, voice, AI routing, updater, or packaging
+
+This record preserves the initial shell decision and evidence. It does not override the later session decisions, which remain gated on source audit and Windows validation.
 
 ## Context
 
