@@ -1,3 +1,9 @@
 [submodule ".ideavo/vendor/opensky"]
 	path = .ideavo/vendor/opensky
 	url = https://github.com/saadkamal/opensky.git
+[submodule "openultron"]
+	path = .ideavo/vendor/openultron
+	url = https://github.com/codeWithNitish01/OpenUltron.git
+[submodule "openjarvis"]
+	path = .ideavo/vendor/openjarvis
+	url = https://github.com/open-jarvis/OpenJarvis.git

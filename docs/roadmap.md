@@ -2,7 +2,7 @@
 
 ## 2026-12-27 plan amendment
 
-Rugved authorized the sidecar plan in Jarvis handoff #61. It replaces the earlier from-scratch engine assumption and supersedes conflicting architecture in #35/#38. Keep the existing Electron application as the trusted shell; do not fork-and-replace it. OpenUltron/OpenJarvis source is not pinned or present yet, so the sidecar decision is not implemented and no upstream code may be copied until the new audit gate passes. The exact P0/P1b/ADR/P2b/P5/P4b/P6/P3 order is below.
+Rugved authorized the sidecar plan in Jarvis handoff #61. It replaces the earlier from-scratch engine assumption and supersedes conflicting architecture in #35/#38. Keep the existing Electron application as the trusted shell; do not fork-and-replace it. OpenUltron and OpenJarvis are now pinned as immutable gitlinks at the supplied SHAs. P1c audit rows are filled, but no upstream code is copied into `godrick/`; the reuse gate stays closed pending signature, notice, and missing-component decisions. The exact P0/P1b/ADR/P2b/P5/P4b/P6/P3 order is below.
 
 ## Product boundary
 
@@ -29,7 +29,7 @@ Acceptance: repo rules and provenance are discoverable; reference sources have e
 
 Trace Windows capture, input/UI Automation, overlay/IPC, voice, local inference, provider routing, credentials, updates, telemetry, browser control, dependencies, licenses, and tests. `docs/source-audit.md` covers FreeFall/OpenSky. `docs/source-audit-openultron.md` is the new source register for OpenUltron/OpenJarvis. Cite pinned source paths and lines. Classify each candidate as adopt, adapt, or reject. Do not copy code before the audit gate passes.
 
-Acceptance: both audit files record source-backed evidence, test coverage, license/NOTICE obligations, risks, disabled features, and unresolved questions. The OpenUltron/OpenJarvis gate is currently blocked because no URL/tag or checkout is available. Static inspection is not a security certification.
+Acceptance: both audit files record source-backed evidence, test coverage, license/NOTICE obligations, risks, disabled features, and unresolved questions. P1c found unsigned tags, an absent OpenJarvis root NOTICE, and no Android app/Tailscale pairing implementation at the supplied pins. Static inspection is not a security certification.
 
 ### Part 2 - Windows app shell and trust boundary
 
@@ -83,4 +83,4 @@ Revised order from Jarvis #61: P0 Part 4 commit/push -> P1b OpenUltron/OpenJarvi
 
 ## Current next action
 
-P0 Part 4 code is already present in commit `195d215`; the current branch was pushed/up-to-date, so the requested push was a no-op and did not trigger a new workflow. P1b audit and ADRs are the current session deliverables. The OpenUltron/OpenJarvis source URL/tag is still missing; Windows workflow status must be read by Rugved in GitHub UI. No sidecar, pool, capture, voice, or input code is added in this session.
+Part 4 code is present in commit `195d215`. CI trigger commit `6d2bdc1` was pushed; `quality.yml` runs on every push, so a new run should exist. Run URL and conclusion are not visible in this sandbox; Rugved must read the GitHub UI. P1c audit is recorded in `docs/source-audit-openultron.md`. No sidecar, pool, capture, voice, or input code is added in this session.
