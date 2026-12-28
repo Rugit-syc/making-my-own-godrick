@@ -83,4 +83,6 @@ Revised order from Jarvis #61: P0 Part 4 commit/push -> P1b OpenUltron/OpenJarvi
 
 ## Current next action
 
-Part 4 code is present in commit `195d215`. CI trigger commit `6d2bdc1` was pushed; `quality.yml` runs on every push, so a new run should exist. Run URL and conclusion are not visible in this sandbox; Rugved must read the GitHub UI. P1c audit is recorded in `docs/source-audit-openultron.md`. No sidecar, pool, capture, voice, or input code is added in this session.
+P1d-a and P1d-b are complete: the desktop workspace is the root typecheck target, unreachable starter files are removed under `docs/audit/p1d-reachability.md`, and ten guarded install assertions are registered in `docs/audit/p1d-b-register.md`. The native provider router was added in P7; its P1d-b item 4 is implemented, while P2b config assertions remain skipped until a sidecar binary/config is supplied. Current local suite: 30 passed, 10 skipped. P2b readiness evidence is listed in `docs/audit/p2b-readiness.md`.
+
+CI parity workflow is pushed in commit `f482819f8eea062c1bd2963c67a57caa79efb198`. Run URLs/conclusions are not available in this sandbox because GitHub CLI is absent; Windows remains unverified. P5 local Electron smoke is also user-pending after two startup failures with `Missing X server or $DISPLAY`; details are in `docs/audit/smoke-environment.md`. No P2b install occurred and no upstream code was copied or executed.
