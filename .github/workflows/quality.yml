@@ -15,11 +15,19 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
+      - name: Install Electron runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libatk-bridge2.0-0 libatk1.0-0 libgtk-3-0 libnss3 libasound2 libgbm1 libxss1 libxtst6 xvfb libcups2 xauth
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
       - run: bun install --frozen-lockfile
         working-directory: apps/desktop
       - run: bun run check
+        working-directory: apps/desktop
+      - name: Electron smoke
+        # --no-sandbox applies to this container smoke only, not the packaged app.
+        run: xvfb-run -a electron test/electron-smoke.cjs --no-sandbox
         working-directory: apps/desktop
   windows-desktop:
     runs-on: windows-latest
@@ -28,6 +36,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
       - run: bun install --frozen-lockfile
         working-directory: apps/desktop
       - run: bun run check
