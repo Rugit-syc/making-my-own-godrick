@@ -2,7 +2,7 @@
 
 ## 2026-12-27 plan amendment
 
-Rugved authorized the sidecar plan in Jarvis handoff #61. It replaces the earlier from-scratch engine assumption and supersedes conflicting architecture in #35/#38. Keep the existing Electron application as the trusted shell; do not fork-and-replace it. OpenUltron and OpenJarvis are now pinned as immutable gitlinks at the supplied SHAs. P1c audit rows are filled, but no upstream code is copied into `godrick/`; the reuse gate stays closed pending signature, notice, and missing-component decisions. The exact P0/P1b/ADR/P2b/P5/P4b/P6/P3 order is below.
+Rugved authorized the sidecar plan in Jarvis handoff #61. It replaces the earlier from-scratch engine assumption and supersedes conflicting architecture in #35/#38. Keep the existing Electron application as the trusted shell; do not fork-and-replace it. OpenUltron and OpenJarvis are now pinned as immutable gitlinks at the supplied SHAs. P1c audit rows are filled, but no upstream code is copied into `godrick/`; unsigned pins are a recorded risk, not a blocker for audit-only references. The reuse gate stays closed pending license/NOTICE and missing-component decisions. The exact P0/P1b/ADR/P2b/P5/P4b/P6/P3 order is below.
 
 ## Product boundary
 
