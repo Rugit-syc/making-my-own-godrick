@@ -110,7 +110,7 @@ $RECYCLE.BIN/
 .npmrc
 
 # local files
-.local
+.local/
 
 # Ideavo specific
 .ideavo/project
