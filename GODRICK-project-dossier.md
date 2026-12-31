@@ -5,7 +5,7 @@
 **Repository:** current workspace `/home/user/project`  
 **Current local HEAD:** `354a1996ce806f2a8da59dea77df601ade83023a`  
 **Accepted working baseline:** `bcd4c61769a275ba2f98757728a9133462e273c4` in `docs/audit/session-baseline.md`  
-**Jarvis checkpoint history:** latest handoff `#75`; this dossier should be posted as the next checkpoint.
+**Jarvis checkpoint history:** latest handoff `#76`; this dossier delivery is recorded there.
 
 This dossier is a self-contained project and continuation record. It summarizes the product vision, newer Venice plan and user diagrams, repository architecture, completed implementation, decisions, source provenance, tests, blockers, and next actions. Code remains in its source files; this file indexes and explains it rather than duplicating all source text or third-party vendor trees.
 
@@ -181,7 +181,7 @@ The broader source audit also leaves the OpenUltron distribution-name/import-pac
 
 ## 6. Full Work Timeline
 
-Summaries below are based on Jarvis entries `#35–#75`; exact per-session details remain in Jarvis.
+Summaries below are based on Jarvis entries `#35–#76`; exact per-session details remain in Jarvis.
 
 - **#35 — Master spec, 2026-12-22:** established GODRICK identity, privacy, consent, DeepSeek/Luna split, cost constraints, skills, voice, screen boundary, and explicit START gate.
 - **#36–#38:** source acquisition/inventory, detailed FreeFall/OpenSky handoff, phased plan, provenance, and audit-first workflow.
@@ -201,6 +201,7 @@ Summaries below are based on Jarvis entries `#35–#75`; exact per-session detai
 - **#73 — P6:** pushed Ubuntu/Windows CI workflow. No run URLs/conclusions fetched because GitHub CLI was not installed.
 - **#74 — P7:** added native ordered router, health/cooldown behavior, five passing stub-backed tests, and updated P1DB-04.
 - **#75 — P8:** added third-party inventory, NOTICE draft, nested Tauri license memo, skipped-test memo, P1d roadmap closure, and final handoff.
+- **#76 — Dossier:** recorded creation/delivery of this comprehensive root-level project dossier and verified current HEAD/status.
 
 ## 7. Commit Ledger
 
@@ -332,7 +333,7 @@ bun run smoke
 
 ## 14. Source Index
 
-- Original master spec and project checkpoints: Jarvis `#35–#75`.
+- Original master spec and project checkpoints: Jarvis `#35–#76`.
 - Venice proposal and architecture correction: Jarvis `#59–#62` plus user-provided screenshots from 2026-12-27.
 - Current phase roadmap: `docs/roadmap.md`.
 - Source license/provenance: `docs/source-provenance.md`, `docs/source-audit.md`, `docs/source-audit-openultron.md`, and `docs/audit/THIRD_PARTY.md`.
