@@ -18,6 +18,8 @@ async function listen(server) {
   return server.address().port;
 }
 
+app.on("window-all-closed", () => {});
+
 async function run() {
   let window;
   let server;
@@ -90,13 +92,14 @@ async function run() {
     const pixels = flattened.toBitmap();
     assert.ok(pixels.subarray(0, 3).every((channel) => channel === 0), "manual mask was not flattened as black");
     assert.ok(pixels.subarray(12, 15).every((channel) => channel === 255), "unmasked image region changed");
+    console.log("SMOKE PASS");
   } catch (error) {
-    console.error(error);
+    console.error("SMOKE FAIL", error);
     process.exitCode = 1;
   } finally {
     if (window && !window.isDestroyed()) window.destroy();
     if (server?.listening) await new Promise((resolve) => server.close(resolve));
-    app.quit();
+    app.exit(process.exitCode ?? 0);
   }
 }
 
